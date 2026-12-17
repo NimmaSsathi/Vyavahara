@@ -118,3 +118,17 @@ jobs:
             echo "::error::Possible secret found in tracked files"
             exit 1
           fi
+
+          
+  database:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start local Supabase and apply migrations
+        run: supabase start
+      - name: Show applied migrations
+        run: supabase migration list
